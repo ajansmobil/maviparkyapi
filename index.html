@@ -1539,5 +1539,16 @@ var elementorFrontendConfig = {"environmentMode":{"edit":false,"wpPreview":false
 </script>
 <script type="text/javascript" src="/wp-content/plugins/elementor/assets/js/frontend.min.js" id="elementor-frontend-js"></script>
 
+<script id="royal_preloader_force_hide">
+/* kurtarma: statik yayında royal_preloader transitionend alamazsa kalıcı kalır; load+2sn'de zorla kapat */
+window.addEventListener('load', function () {
+  setTimeout(function () {
+    var p = document.getElementById('royal_preloader');
+    if (p) p.style.display = 'none';
+    document.body.classList.remove('royal_preloader');
+    document.querySelectorAll('.elementor-section, .elementor-widget').forEach(function (el) { el.style.visibility = 'visible'; });
+  }, 2000);
+});
+</script>
 </body>
 </html>
